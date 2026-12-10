@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local-only LLM configuration
+/src/main/resources/application-local.properties
+.env
+.env.*
+
+# Frontend dependencies and generated bundles
+node_modules/
+dist/
+dist-ssr/
+.guide-check/

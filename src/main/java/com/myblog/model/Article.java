@@ -4,9 +4,13 @@ import com.baomidou.mybatisplus.annotation.TableField; // 贴在类名的头上�
 import com.baomidou.mybatisplus.annotation.TableName;  //贴在类的属性（变量）上。用来告诉程序：“这个变量对应数据库表里的哪个具体列”。
 
 import java.time.LocalDateTime;
+import tools.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.ser.std.ToStringSerializer;
 
 @TableName("article")
 public class Article {
+    // Keep large database IDs exact when they cross into JavaScript.
+    @JsonSerialize(using = ToStringSerializer.class)
     private Long id;
     private String title;
     private String content;
